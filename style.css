@@ -103,15 +103,17 @@ body.lights-on .audio-controls { opacity: 1; pointer-events: auto; }
   .sprite { width: clamp(43px, 12vw, 76px); height: clamp(105px, 31vw, 160px); }
   .sprite-toph, .sprite-zuko { height: clamp(105px, 29vw, 150px); }
   .centerpiece { width: clamp(150px, 42vw, 210px); }
-  .cake { transform: scale(.82); transform-origin: bottom center; margin-bottom: -10px; }
-  body.lights-on .cake { transform: translateY(0) scale(.82); }
+  /* En móvil, el pastel se ajusta al ancho real del centro y se desplaza un poco a la izquierda. */
+  .cake { transform: translateX(-8px) scale(.78); transform-origin: bottom center; margin-bottom: -10px; }
+  body.lights-on .cake { transform: translateX(-8px) translateY(0) scale(.78); }
+  /* La vela baja para que su base coincida con la parte superior del pastel. */
+  .candle { top: 16px; left: calc(50% - 8px); }
   .birthday-message { margin-top: 48px; max-width: 340px; margin-left: auto; margin-right: auto; }
   .audio-controls { right: 12px; bottom: 12px; }
 }
 @media (max-width: 390px) {
   .sprite { width: 41px; }
   .centerpiece { width: 142px; }
-  .cake { scale: .78; }
   .friends { gap: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
