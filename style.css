@@ -95,26 +95,101 @@ body.lights-on .audio-controls { opacity: 1; pointer-events: auto; }
 @keyframes flicker { from { transform: rotate(38deg) scale(.92); } to { transform: rotate(51deg) scale(1.08); } }
 @keyframes twinkle { from { opacity: .3; } to { opacity: .8; } }
 @media (max-width: 680px) {
-  .celebration { min-height: 100svh; padding: 70px 12px 55px; }
+  .celebration { min-height: 100svh; padding: 70px 10px 55px; }
   .eyebrow { margin-bottom: 25px; }
-  .party-layout { min-height: 280px; gap: 0; }
-  .friends { flex-direction: column; align-items: center; justify-content: end; gap: 0; }
-  .friends-left, .friends-right { flex-direction: row; }
-  .sprite { width: clamp(43px, 12vw, 76px); height: clamp(105px, 31vw, 160px); }
-  .sprite-toph, .sprite-zuko { height: clamp(105px, 29vw, 150px); }
-  .centerpiece { width: clamp(150px, 42vw, 210px); }
-  /* En móvil, el pastel se ajusta al ancho real del centro y se desplaza un poco a la izquierda. */
-  .cake { transform: translateX(-8px) scale(.78); transform-origin: bottom center; margin-bottom: -10px; }
-  body.lights-on .cake { transform: translateX(-8px) translateY(0) scale(.78); }
-  /* La vela baja para que su base coincida con la parte superior del pastel. */
-  .candle { top: 16px; left: calc(50% - 8px); }
-  .birthday-message { margin-top: 48px; max-width: 340px; margin-left: auto; margin-right: auto; }
+
+  /* Tres columnas mantienen el pastel centrado y reservan espacio a los personajes. */
+  .party-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(138px, 42vw) minmax(0, 1fr);
+    align-items: end;
+    gap: 0;
+    min-height: 250px;
+  }
+  .friends {
+    min-width: 0;
+    width: 100%;
+    flex-direction: row;
+    align-items: end;
+    justify-content: center;
+    gap: 0;
+    overflow: visible;
+  }
+  .friends-left { transform: translateX(-2px); }
+  .friends-right { transform: translateX(5px); }
+
+  .sprite {
+    flex: 0 1 auto;
+    width: clamp(30px, 10vw, 48px);
+    height: clamp(104px, 29vw, 148px);
+    object-fit: contain;
+    object-position: bottom;
+  }
+  .sprite-toph, .sprite-zuko {
+    height: clamp(104px, 27vw, 140px);
+  }
+  .friends-right .sprite {
+    width: clamp(27px, 8.7vw, 41px);
+  }
+
+  /* Se elimina el padding superior que separaba visualmente la vela del pastel. */
+  .centerpiece {
+    position: relative;
+    width: 100%;
+    height: 140px;
+    min-width: 0;
+    padding-top: 0;
+    flex: none;
+    transform: translateX(-5px);
+  }
+  .cake {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    width: 174px;
+    height: 120px;
+    margin: 0;
+    transform: translateX(calc(-50% - 5px)) scale(.78);
+    transform-origin: bottom center;
+  }
+  body.lights-on .cake {
+    transform: translateX(calc(-50% - 5px)) translateY(0) scale(.78);
+  }
+  .table {
+    position: absolute;
+    left: 50%;
+       bottom: 8px;
+    width: 100%;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+  .candle {
+    top: -18px;
+    left: calc(50% - 5px);
+    transform: translateX(-50%);
+  }
+
+  .birthday-message {
+    margin-top: 48px;
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
   .audio-controls { right: 12px; bottom: 12px; }
 }
 @media (max-width: 390px) {
-  .sprite { width: 41px; }
-  .centerpiece { width: 142px; }
-  .friends { gap: 0; }
+  .party-layout {
+    grid-template-columns: minmax(0, 1fr) 132px minmax(0, 1fr);
+  }
+  .sprite { width: clamp(27px, 9.5vw, 37px); }
+  .friends-right .sprite { width: clamp(25px, 8.1vw, 32px); }
+  .centerpiece { width: 100%; }
+  .cake {
+    transform: translateX(calc(-50% - 5px)) scale(.74);
+  }
+  body.lights-on .cake {
+    transform: translateX(calc(-50% - 5px)) translateY(0) scale(.74);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
